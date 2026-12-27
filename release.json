@@ -2,10 +2,10 @@
   "schema": 1,
   "product": "SG Controller",
   "published": true,
-  "version": "3.1",
-  "versionCode": 4,
-  "apkUrl": "https://github.com/animecutestar-crypto/SG-Controller/releases/download/v3.1/SG-Controller.apk",
-  "apkSha256": "21638553014d416fb435ab63918a642bf600e1b1d75d6617bd5f040debbed690",
+  "version": "3.2",
+  "versionCode": 5,
+  "apkUrl": "https://github.com/animecutestar-crypto/SG-Controller/releases/download/v3.2/SG-Controller.apk",
+  "apkSha256": "c5fabbc84bb4bafc92651bb460681e41ea51d01e0f4104d1fd2714417e2edcc3",
   "pcUrl": "https://github.com/animecutestar-crypto/SG-Controller/releases/download/v3.0/SG-Controller-Setup.exe",
   "pcSha256": "43a9ca690803073f7fbe5b72ae0cc804ca5d3fdff59ec26e9d9c436943ecc9c2"
 }

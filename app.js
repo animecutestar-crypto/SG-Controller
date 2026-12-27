@@ -5,10 +5,13 @@
   const r=await fetch("release.json",{cache:"no-store"});if(!r.ok)throw Error("unavailable");
   const data=await r.json();
   if(data.product!=="SG Controller"||data.schema!==1||data.published!==true)throw Error("not published");
-  if(!Number.isInteger(data.versionCode)||data.versionCode<=0||typeof data.version!=="string")throw Error("invalid release");
+  if(!Number.isInteger(data.versionCode)||data.versionCode<=0||typeof data.version!=="string"||data.version.length>32||!/^[0-9]+([.][0-9]+){1,3}$/.test(data.version))throw Error("invalid release");
   const paths=[["apk-link","apk-sha",data.apkUrl,data.apkSha256],["pc-link","pc-sha",data.pcUrl,data.pcSha256]];
-  for(const [, ,path,sha] of paths){
-   if(typeof path!=="string"||!/^downloads\/[\w.-]+$/.test(path)||!/^[a-f0-9]{64}$/i.test(sha))throw Error("invalid paths");
+  const names=["SG-Controller.apk","SG-Controller-Setup.exe"];
+  const base="https://github.com/animecutestar-crypto/SG-Controller/releases/download/v"+data.version+"/";
+  for(let i=0;i<paths.length;i++){
+   const [, ,path,sha]=paths[i];
+   if((path!==base+names[i]&&path!=="downloads/"+names[i])||typeof sha!=="string"||!/^[a-f0-9]{64}$/i.test(sha))throw Error("invalid paths");
   }
   for(const [id,shaId,path,sha] of paths){
    const link=document.getElementById(id);link.href=path;link.download="";link.textContent="Download";link.classList.remove("unavailable");link.removeAttribute("aria-disabled");
